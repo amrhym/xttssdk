@@ -1,0 +1,33 @@
+{
+  "name": "xtts-sdk",
+  "version": "1.0.0",
+  "description": "Advanced Text-to-Speech SDK with streaming capabilities",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc && npm run obfuscate && npm run post-obfuscate",
+    "obfuscate": "javascript-obfuscator dist --output dist --compact true --control-flow-flattening true --control-flow-flattening-threshold 0.75 --dead-code-injection true --dead-code-injection-threshold 0.4 --debug-protection true --disable-console-output true --identifier-names-generator hexadecimal --rename-globals true --self-defending true --string-array true --string-array-encoding 'rc4' --string-array-threshold 0.75 --transform-object-keys true --unicode-escape-sequence true --split-strings true --split-strings-chunk-length 10",
+    "post-obfuscate": "node -e \"const fs=require('fs'); const files=fs.readdirSync('dist').filter(f=>f.endsWith('.js')); files.forEach(f=>{let c=fs.readFileSync('dist/'+f,'utf8'); c='/* Protected Code - Reverse Engineering Prohibited */\\n'+c; fs.writeFileSync('dist/'+f,c);});\"",
+    "verify": "node verify-protection.js",
+    "test": "node examples/basic-usage.js",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "tts",
+    "text-to-speech",
+    "audio",
+    "streaming",
+    "speech-synthesis"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/ws": "^8.5.9",
+    "javascript-obfuscator": "^4.1.0",
+    "typescript": "^5.3.2"
+  }
+}
